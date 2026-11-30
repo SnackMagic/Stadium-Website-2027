@@ -24,6 +24,7 @@
 import { Check, Minus } from "lucide-react";
 import { Fragment } from "react";
 
+import type { PricingBrand } from "./pricing/brand";
 import StickyHeadRow from "./pricing/StickyHeadRow";
 import { PackagesModalProvider, PackagesModalTrigger } from "./pricing/PackagesModal";
 import { FEATURES as ROWS, PASSES, type Cell, type Feature } from "./pricing/passes";
@@ -103,9 +104,9 @@ function Hint({ id, label, hint }: { id: string; label: string; hint: NonNullabl
   );
 }
 
-export default function PricingComparison() {
+export default function PricingComparison({ brand }: { brand?: PricingBrand }) {
   return (
-    <PackagesModalProvider>
+    <PackagesModalProvider brand={brand}>
       <section
         id="compare"
         aria-labelledby="pricing-compare-title"
@@ -183,7 +184,9 @@ export default function PricingComparison() {
                   <div role="row" className="contents">
                     <div
                       role="rowheader"
-                      className={`relative flex items-center border-b border-pricing-line bg-white px-4 py-4 font-sans text-table text-pricing-text md:px-6 ${STICKY}`}
+                      className={`relative flex items-center bg-white px-4 py-4 font-sans text-table text-pricing-text md:px-6 ${STICKY} ${
+                        ri === ROWS.length - 1 ? "rounded-bl-2xl" : "border-b border-pricing-line"
+                      }`}
                     >
                       {r.hint ? <Hint id={`pricing-hint-${ri}`} label={r.label} hint={r.hint} /> : r.label}
                     </div>
@@ -191,7 +194,13 @@ export default function PricingComparison() {
                       <div
                         key={ci}
                         role="cell"
-                        className="flex min-h-14 items-center justify-center border-b border-pricing-line bg-white px-2 py-4 md:px-4 lg:px-6"
+                        className={`flex min-h-14 items-center justify-center bg-white px-2 py-4 md:px-4 lg:px-6 ${
+                          ri === ROWS.length - 1
+                            ? ci === r.vals.length - 1
+                              ? "rounded-br-2xl"
+                              : ""
+                            : "border-b border-pricing-line"
+                        }`}
                       >
                         <Value v={v} col={ci} />
                       </div>

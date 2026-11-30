@@ -1404,6 +1404,11 @@ tablet/mobile derived with the standard breakpoint mapping).
 - Pass accents (`--color-tier-*`): Pay-as-you-go #2c2d2e · Shops Punch #ff5b77 (tint #feebf0, ink Plum) · Swag Lime #00c036 (Feta, Parsley) · Engagement Water #0b7afc (#ebf4ff, Sapphire) · Enterprise Lilac #8d12e7 (Ttitan, Indigo).
 - Comparison: no full-bleed r60 panel — header on the page ground, then one white `rounded-2xl shadow-pass` table. No cell gaps: hairline rows (`border-pricing-line`), `text-table-section` (10 Bold caps +1px) section bands on `pricing-tray`, column headers = 6px tier dot + Satoshi 15 Bold, "Compare all features" label in `pricing-faint` caps; check = 20px tier-tinted disc with a 12px check, minus = 14px `pricing-faint` dash, text cells keep `font-semibold` (check disc + text).
 
+**`?from_brand=` theming (2026-11-30, mirrors bystadium.com/go/pricing)** — `confetti | swagmagic | snackmagic` (case-insensitive; anything else = default Stadium). Config + helpers in `components/pricing/brand.ts`; page reads `searchParams` (route is dynamic).
+- Ground behind hero + comparison (Book a Demo band fades from its bottom colour): default `#eff0f2`; swagmagic `#eff9eb`; snackmagic `#ebf4ff`; confetti vertical `linear-gradient(#f3eeff, #fff4f7 19%, #faf6ff 40%, #d9e8ff 78%, #f6f1ff 97%)`.
+- Co-brand pill above the eyebrow: white, `rounded-full`, h 42, `px-[18px]`, gap 12, `shadow-brand-pill` (0 8 24 rgba(30,58,110,.14)), 1×20 divider `pricing-text/15`; logos `public/pricing/brands/` — Stadium 90×22 + Confetti 90×22 / Swagmagic 121×22 / Snackmagic 131×25. Gap pill→headline 32 mobile / ~46 desktop (live).
+- "Talk to sales" links (cards + packages modal) carry `from_brand=<brand>&sourceOrigin=<brand>` — the relative `?query` link replaces the query string, so `from_brand` is re-sent to keep the theme; `sourceOrigin` is read by `BookACallForm` (`source_origin`).
+
 **Packages modal (`pricing/PackagesModal.tsx`, 3401:2352)** — opened by popover "Read more" (on that feature, first pass that includes it) and by the "Explore all features" cell (first pass + feature)
 
 - Native `<dialog>` + `showModal()` (focus trap, Escape, inert page); scrim `backdrop:bg-modal-scrim` (black 50%) closes on click; page scroll locked while open. `.modal-in` = fade + 1rem rise, 0.32s ease-out-expo.

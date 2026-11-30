@@ -24,6 +24,7 @@
    for free. Clicking the scrim closes it; page scroll is locked while open. */
 
 import Link from "next/link";
+import { talkToSalesHref, type PricingBrand } from "./brand";
 import { Check, CircleSmall, Phone, X } from "lucide-react";
 import {
   createContext,
@@ -45,7 +46,7 @@ const PackagesModalContext = createContext<OpenModal | null>(null);
 
 const featuresFor = (pass: number) => FEATURES.filter((f) => isIncluded(f.vals[pass]));
 
-export function PackagesModalProvider({ children }: { children: ReactNode }) {
+export function PackagesModalProvider({ children, brand }: { children: ReactNode; brand?: PricingBrand }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [pass, setPass] = useState(0);
   const [feature, setFeature] = useState(FEATURES[0].label);
@@ -94,6 +95,7 @@ export function PackagesModalProvider({ children }: { children: ReactNode }) {
           key={session}
           pass={pass}
           feature={feature}
+          brand={brand}
           onPass={selectPass}
           onFeature={setFeature}
           onClose={close}
@@ -129,12 +131,14 @@ export function PackagesModalTrigger({
 function ModalBody({
   pass,
   feature,
+  brand,
   onPass,
   onFeature,
   onClose,
 }: {
   pass: number;
   feature: string;
+  brand?: PricingBrand;
   onPass: (p: number) => void;
   onFeature: (f: string) => void;
   onClose: () => void;
@@ -268,7 +272,7 @@ function ModalBody({
             })}
           </ul>
           <Link
-            href={`?interestedPackage=${encodeURIComponent(passName)}#book-a-demo`}
+            href={talkToSalesHref(passName, brand)}
             onClick={onClose}
             aria-label={`Talk to sales about the ${passName}`}
             className="order-last flex shrink-0 items-center justify-center gap-4 rounded-full bg-pricing-ink px-10 py-4 font-sans text-eyebrow-lg uppercase text-white transition-colors duration-200 hover:bg-black lg:order-0 lg:py-4"

@@ -14,8 +14,17 @@
    Demo form — BookACallForm already reads that param on submit and forwards it
    to sales as `interested_package`. */
 
+import Image from "next/image";
+import { Fragment } from "react";
 import Link from "next/link";
 import { Building2, Check, Gift, Handshake, Plus, ShoppingBag, Shirt, Star, Truck, Wallet, type LucideIcon } from "lucide-react";
+
+import {
+  PRICING_BRAND_THEMES,
+  STADIUM_BRAND_LOGO,
+  talkToSalesHref,
+  type PricingBrand,
+} from "./pricing/brand";
 
 type Tier = "payg" | "shops" | "swag" | "engagement" | "enterprise";
 
@@ -90,7 +99,28 @@ const PASSES: Pass[] = [
   },
 ];
 
-export default function PricingHero() {
+/* `brand` (from `?from_brand=`) adds the Stadium | <Brand> co-brand pill above the eyebrow and
+   carries the brand through every "Talk to sales" link — see pricing/brand.ts. */
+function BrandPill({ brand }: { brand: PricingBrand }) {
+  const { label, logo } = PRICING_BRAND_THEMES[brand];
+  return (
+    <div
+      role="img"
+      aria-label={label}
+      data-animation="reveal"
+      className="flex h-[2.625rem] items-center gap-3 rounded-full bg-white px-[1.125rem] shadow-brand-pill"
+    >
+      {[STADIUM_BRAND_LOGO, logo].map((l, i) => (
+        <Fragment key={l.src}>
+          {i === 1 && <span aria-hidden className="h-5 w-px bg-pricing-text/15" />}
+          <Image src={l.src} alt="" width={0} height={0} unoptimized className={`${l.widthClass} ${l.heightClass}`} />
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+export default function PricingHero({ brand }: { brand?: PricingBrand }) {
   return (
     <section
       aria-labelledby="pricing-hero-title"
@@ -99,6 +129,7 @@ export default function PricingHero() {
       <div className="mx-auto flex w-full max-w-content flex-col items-center gap-12 wide:max-w-pricing-cards md:gap-16 lg:gap-20">
         {/* text — eyebrow → 8 → headline → 32 → free-delivery strip */}
         <div className="flex flex-col items-center gap-6 text-center lg:gap-8">
+          {brand && <BrandPill brand={brand} />}
           <div className="flex flex-col items-center gap-3 lg:gap-2">
             <p
               data-animation="reveal"
@@ -207,7 +238,7 @@ export default function PricingHero() {
                     )}
 
                     <Link
-                      href={`?interestedPackage=${encodeURIComponent(p.title)}#book-a-demo`}
+                      href={talkToSalesHref(p.title, brand)}
                       aria-label={`${p.cta ?? "Talk to sales"} — ${p.title}`}
                       className="mt-auto inline-flex h-button-h w-full items-center justify-center rounded-full border border-pricing-line bg-white px-button-x font-sans text-button-primary uppercase text-pricing-text transition-all duration-200 hover:bg-pricing-page active:scale-[0.98]"
                     >

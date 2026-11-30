@@ -6,6 +6,7 @@ import GradientBand from "../components/common/GradientBand";
 import PageClose from "../components/PageClose";
 import PricingComparison from "../components/PricingComparison";
 import PricingHero from "../components/PricingHero";
+import { PRICING_BRAND_THEMES, parsePricingBrand } from "../components/pricing/brand";
 import SiteHeader from "../components/SiteHeader";
 
 export const metadata: Metadata = {
@@ -22,7 +23,18 @@ export const metadata: Metadata = {
    Book a Demo `pt` supply the 160s). The Book a Demo section fades #eff0f2 → black behind the
    form so the dark closing CTA sits on a dark surface.
    (ClosingCTA carries its own lg:pt-40, so the form section has no bottom pad). */
-export default function PricingPage() {
+/* `?from_brand=confetti|swagmagic|snackmagic` themes the page for visitors from a sister brand:
+   brand-tinted ground behind hero + comparison, a Stadium | <Brand> pill above the headline,
+   and `sourceOrigin=<brand>` on every "Talk to sales" link (components/pricing/brand.ts).
+   Reading searchParams makes this route dynamic (rendered per request, no theme flash). */
+export default async function PricingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const brand = parsePricingBrand((await searchParams).from_brand);
+  const theme = brand ? PRICING_BRAND_THEMES[brand] : undefined;
+
   return (
     <>
       <SiteHeader lightHero />
@@ -31,13 +43,16 @@ export default function PricingPage() {
         tabIndex={-1}
         className="flex flex-1 flex-col overflow-x-clip bg-pricing-page outline-none"
       >
-        <PricingHero />
+        {/* branded ground covers hero + comparison only; the Book a Demo band fades from its bottom colour */}
+        <div style={theme && { background: theme.background }}>
+          <PricingHero brand={brand} />
 
-        <div className="pt-16 md:pt-24 lg:pt-40">
-          <PricingComparison />
+          <div className="pt-16 md:pt-24 lg:pt-40">
+            <PricingComparison brand={brand} />
+          </div>
         </div>
 
-        <GradientBand ground="#eff0f2">
+        <GradientBand ground={theme?.ground ?? "#eff0f2"}>
           {/* Book a Demo — Figma 3998:4920: title 54 → 24 → body 18/28 → 40 → form card */}
           <section
             id="book-a-demo"

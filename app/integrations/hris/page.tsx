@@ -14,7 +14,8 @@ import HrisMoments from "@/app/components/impact/batch3/HrisMoments";
 import ImpactPageShell from "@/app/components/impact/ImpactPageShell";
 import { HR_TOOLS, LINKS, PLATFORM_ROUTES } from "@/app/components/impact/shared";
 import VectorCard from "@/app/components/cards/VectorCard";
-import DataSync from "@/app/components/cards/integrations-hris/DataSync";
+import automatedPrograms from "@/public/integrations/hris/automated-programs.webp";
+import dataSync from "@/public/integrations/hris/data-sync.webp";
 
 
 export const metadata: Metadata = seoMetadata("/integrations/hris");
@@ -78,14 +79,16 @@ export default function HrisPage() {
           caption="Automated programs"
           title="Spend less time tracking candidate and employee milestones"
           description="Automatically send gifts for interviews, onboarding, birthdays, and work anniversaries, so you never miss a moment."
-          graphic={<VectorCard src="/cards/integrations-hris/AutomatedPrograms.svg" alt="An October calendar with welcome kits, birthdays, and anniversaries sent automatically" width={580} height={450} />}
+          image={automatedPrograms}
+          imageAlt="A person opening a gift box delivered for a work milestone"
         />
 
         <SplitFeature
           caption="Data sync"
           title="Stop maintaining employee lists by hand"
           description="Employee data automatically stays current as details change in your HR system."
-          graphic={<DataSync alt="An employee record with job title updated from the HRIS" />}
+          image={dataSync}
+          imageAlt="An employee unpacking a branded gift box at their desk"
         />
 
         <StepCards

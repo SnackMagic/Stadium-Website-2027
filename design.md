@@ -2561,3 +2561,12 @@ Ported from the live www.bystadium.com page into `app/custom-domain-setup-guide/
 ## Book-a-call form legal links (2026-12-02)
 `BookACallForm.tsx`: added "By submitting, you agree to our Privacy Policy and Terms of Use" linking to `/privacy-policy` and `/terms-of-use` (new tab). The Google reCAPTCHA attribution line was removed on request (2026-12-02), so this is the only legal line. Note: Google's reCAPTCHA FAQ asks for that attribution while the badge is hidden (`.grecaptcha-badge` in globals.css).
 Accessibility Support now mirrors the live bystadium.com footer exactly (stock accessiBe script `id="accessibe"` loaded on first click, no inline init; the account configures it by domain).
+
+## Batch 3 image sync (2026-12-02)
+Figma "Batch 3 image changes" (7565:8638) vs the live pages, heroes untouched. Only images that differed were replaced; photos are webp (960–1232 wide, q82–86), UI cards stay SVG (`scripts/svg-cards.mjs`). Figma exports of rounded photo frames are flattened on white; framed split-feature photos (`SplitFeature`/`CalloutCard`) are exported with their shadow bleed (616×488 at 1×), tab and collection photos keep their alpha.
+- /the-proof: case-control, swag-project photos; ConstructConnect wide logo on the SplitFeature (new `logo` prop).
+- /enterprise: workspaces + support photos; testimonial portrait now Lauren Berry (copy follows Figma).
+- /workspaces: together, visibility, fragmentation. /roles-and-permissions: GranularAccess + GranularBottlenecks (photo-only SVG wrappers), wallet-access.
+- /wallets-and-budgets: budget-* and visibility-* photos. /integrations: "Do more" cards are photos (WorkSlack/WorkExtension SVG cards removed).
+- /integrations/hris: automated-programs + data-sync photos (SVG cards removed). Tabs: browser-extension (4), api (6), zapier (4), webhooks (4) now show their Figma photo. /csr: 3 split photos, 4 collection photos, statement photo.
+- /integrations/sso and /integrations/security already matched Figma: no change.

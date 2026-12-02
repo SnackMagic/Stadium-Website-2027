@@ -205,9 +205,10 @@ export default function RootLayout({
         <RevealOnScroll />
         <MarqueeGate />
         {/* Consent (Osano) + Consent Mode v2 defaults + GTM + gated scripts.
-            Analytics run ONLY when NEXT_PUBLIC_APP_ENV=production on a
-            production host — never in dev or staging. See
-            app/lib/tracking/config.ts and .env.example */}
+            Nothing runs in development. In staging and production, analytics run only when
+            NEXT_PUBLIC_APP_ENV matches AND the page is served from a host in
+            NEXT_PUBLIC_ANALYTICS_HOSTS (staging only ever uses its own ids). See
+            app/lib/tracking/config.ts, .env.example and .env.staging.example */}
         <TrackingScripts />
         <TrackingLoader />
         <ConsentManager />

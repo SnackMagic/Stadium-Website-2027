@@ -156,6 +156,25 @@ export default function ConsentManager() {
     let attempts = 0;
     let wired = false;
 
+    // Osano: a newly DENIED category needs a reload to clear what already ran.
+    let lastConsent: Consent = window.Osano?.cm?.getConsent?.() ?? {};
+    const onSaved = (updated: unknown) => {
+      const next = (updated ?? {}) as Consent;
+      const newlyDenied = Object.keys(next).some(
+        (category) => next[category] === "DENY" && lastConsent[category] !== "DENY",
+      );
+      lastConsent = next;
+      if (
+        newlyDenied &&
+        isTrackingActive() &&
+        confirm(
+          "We will need to refresh the page to save your preferences. Any other unsaved changes will be lost.",
+        )
+      ) {
+        location.reload();
+      }
+    };
+
     const sync = () => {
       const consent = window.Osano?.cm?.getConsent?.();
       if (consent) applyConsent(consent);
@@ -185,25 +204,6 @@ export default function ConsentManager() {
       if (state.hubspot) identifyHubSpot();
     };
     window.addEventListener("auth", onAuth);
-
-    // Osano: a newly DENIED category needs a reload to clear what already ran.
-    let lastConsent: Consent = window.Osano?.cm?.getConsent?.() ?? {};
-    const onSaved = (updated: unknown) => {
-      const next = (updated ?? {}) as Consent;
-      const newlyDenied = Object.keys(next).some(
-        (category) => next[category] === "DENY" && lastConsent[category] !== "DENY",
-      );
-      lastConsent = next;
-      if (
-        newlyDenied &&
-        isTrackingActive() &&
-        confirm(
-          "We will need to refresh the page to save your preferences. Any other unsaved changes will be lost.",
-        )
-      ) {
-        location.reload();
-      }
-    };
 
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.("a");

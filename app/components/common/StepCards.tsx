@@ -279,7 +279,7 @@ export default function StepCards({
                             width: expandedTextWidth,
                           }}
                         >
-                          <h3 className="font-[family-name:var(--font-satoshi)] text-[1.25rem] font-bold leading-[1.25] tracking-[-0.02em] text-[#16171b]">
+                          <h3 className="max-w-[10rem] font-[family-name:var(--font-satoshi)] text-[1.25rem] font-bold leading-[1.25] tracking-[-0.02em] text-[#16171b]">
                             {item.title}
                           </h3>
 

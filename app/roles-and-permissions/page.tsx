@@ -100,7 +100,6 @@ export default function RolesAndPermissionsPage() {
       />
 
       <SplitFeature
-        reverse
         caption="Spending control"
         title="Control who can access company funds"
         description="The right people get Wallet access. Company spend stays visible."

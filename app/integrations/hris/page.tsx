@@ -75,7 +75,6 @@ export default function HrisPage() {
         />
 
         <SplitFeature
-          reverse
           caption="Automated programs"
           title="Spend less time tracking candidate and employee milestones"
           description="Automatically send gifts for interviews, onboarding, birthdays, and work anniversaries, so you never miss a moment."
@@ -84,6 +83,7 @@ export default function HrisPage() {
         />
 
         <SplitFeature
+          reverse
           caption="Data sync"
           title="Stop maintaining employee lists by hand"
           description="Employee data automatically stays current as details change in your HR system."

@@ -11,6 +11,10 @@ import StepListMedia from "@/app/components/common/StepListMedia";
 import VariableCardGrid from "@/app/components/common/VariableCardGrid";
 import ZapStack from "@/app/components/impact/batch3/ZapStack";
 import { HR_TOOLS, LINKS } from "@/app/components/impact/shared";
+import tabOnboarding from "@/public/integrations/zapier/tab-onboarding.webp";
+import tabRecognition from "@/public/integrations/zapier/tab-recognition.webp";
+import tabCustomers from "@/public/integrations/zapier/tab-customers.webp";
+import tabEvents from "@/public/integrations/zapier/tab-events.webp";
 import VectorCard from "@/app/components/cards/VectorCard";
 
 
@@ -92,12 +96,12 @@ export default function ZapierPage() {
             {
               name: "Onboarding",
               tab: "Onboarding",
-              title: "Welcome new employees on time",
+              title: "Welcome new employees on time", image: tabOnboarding, imageAlt: "A new employee at home holding a welcome gift box",
               description: "Send a reward when a new employee is added.",
             },
-            { name: "Employee recognition", tab: "Employee recognition", title: "Recognize great work", description: "Send Stadium Points when a teammate is recognized." },
-            { name: "Customer engagement", tab: "Customer engagement", title: "Delight your customers", description: "Reward customers when they hit a milestone or respond to a survey." },
-            { name: "Events & marketing", tab: "Events & marketing", title: "Thank attendees and members", description: "Send a gift when someone registers, attends, or joins." },
+            { name: "Employee recognition", tab: "Employee recognition", title: "Recognize great work", image: tabRecognition, imageAlt: "A manager checking his watch next to a boxed recognition gift", description: "Send Stadium Points when a teammate is recognized." },
+            { name: "Customer engagement", tab: "Customer engagement", title: "Delight your customers", image: tabCustomers, imageAlt: "Someone packing a branded gift box with a cap and apparel", description: "Reward customers when they hit a milestone or respond to a survey." },
+            { name: "Events & marketing", tab: "Events & marketing", title: "Thank attendees and members", image: tabEvents, imageAlt: "Attendees checking in at an event registration desk", description: "Send a gift when someone registers, attends, or joins." },
           ]}
         />
 

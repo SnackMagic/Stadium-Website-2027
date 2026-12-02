@@ -18,15 +18,15 @@ import WhiteBox from "@/app/components/common/WhiteBox";
 import ImpactPageShell from "@/app/components/impact/ImpactPageShell";
 import { HR_TOOLS, LINKS, PLATFORM_ROUTES } from "@/app/components/impact/shared";
 
-import shairaJavier from "@/public/enterprise/shaira-javier.jpg";
+import laurenBerry from "@/public/enterprise/lauren-berry.webp";
 import secMonitoring from "@/public/enterprise/security/monitoring.png";
 import supportFulfillment from "@/public/enterprise/support/fulfillment.png";
-import supportLogistics from "@/public/enterprise/support/logistics.png";
-import supportOnboarding from "@/public/enterprise/support/onboarding.png";
+import supportLogistics from "@/public/enterprise/support/logistics.webp";
+import supportOnboarding from "@/public/enterprise/support/onboarding.webp";
 import supportSourcing from "@/public/enterprise/support/sourcing.png";
-import wsBrand from "@/public/enterprise/workspaces/brand.png";
-import wsRoles from "@/public/enterprise/workspaces/roles.png";
-import wsVisibility from "@/public/enterprise/workspaces/visibility.png";
+import wsBrand from "@/public/enterprise/workspaces/brand.webp";
+import wsRoles from "@/public/enterprise/workspaces/roles.webp";
+import wsVisibility from "@/public/enterprise/workspaces/visibility.webp";
 
 export const metadata: Metadata = seoMetadata("/enterprise");
 
@@ -142,8 +142,8 @@ export default function EnterprisePage() {
             caption: "Global Warehousing Network",
             title: "500+",
             text: "“Typically, gifting globally would take a day. Now I can do it in 15 minutes, even for 500+ people.”",
-            authorImage: shairaJavier,
-            authorName: "Shaira Javier",
+            authorImage: laurenBerry,
+            authorName: "Lauren Berry",
             authorTitle: "Apollo",
           }}
           rightTopStat={{ title: "100+", text: "Integrations" }}

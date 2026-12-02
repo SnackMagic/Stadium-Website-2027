@@ -2559,5 +2559,5 @@ Ported from the live www.bystadium.com page into `app/custom-domain-setup-guide/
 `AccessibilitySupportButton.tsx` lazy-loads accessiBe (`acsbapp.com/apps/app/dist/js/app.js`) on first click, with its floating icon hidden (`hideTrigger`) and the footer button as the only trigger (`data-acsb-custom-trigger`). accessiBe only shows its panel on a domain registered in the account.
 
 ## Book-a-call form legal links (2026-12-02)
-`BookACallForm.tsx`: added "By submitting, you agree to our Privacy Policy and Terms of Use" linking to `/privacy-policy` and `/terms-of-use` (new tab). The Google reCAPTCHA attribution line stays below it — Google requires it while the reCAPTCHA badge is hidden.
+`BookACallForm.tsx`: added "By submitting, you agree to our Privacy Policy and Terms of Use" linking to `/privacy-policy` and `/terms-of-use` (new tab). The Google reCAPTCHA attribution line was removed on request (2026-12-02), so this is the only legal line. Note: Google's reCAPTCHA FAQ asks for that attribution while the badge is hidden (`.grecaptcha-badge` in globals.css).
 Accessibility Support now mirrors the live bystadium.com footer exactly (stock accessiBe script `id="accessibe"` loaded on first click, no inline init; the account configures it by domain).

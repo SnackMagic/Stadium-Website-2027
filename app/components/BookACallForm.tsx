@@ -1672,30 +1672,6 @@ export const BookACallForm: FC<BookACallFormProps> = ({
             </a>
             .
           </p>
-
-          {/* Required attribution when the reCAPTCHA badge is hidden
-              (.grecaptcha-badge in globals.css) — Google reCAPTCHA FAQ. Keep it: removing it breaks Google's terms. */}
-          <p className="mt-2 text-center font-sans text-field-hint text-grey-500">
-            This site is protected by reCAPTCHA and the Google{" "}
-            <a
-              href="https://policies.google.com/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-pricing-ink"
-            >
-              Privacy Policy
-            </a>{" "}
-            and{" "}
-            <a
-              href="https://policies.google.com/terms"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-pricing-ink"
-            >
-              Terms of Service
-            </a>{" "}
-            apply.
-          </p>
         </div>
       </form>
     </div>

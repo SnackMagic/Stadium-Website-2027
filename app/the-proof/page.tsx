@@ -26,8 +26,9 @@ export const metadata: Metadata = seoMetadata("/the-proof");
 import caseTime from "@/public/the-proof/case-time.jpg";
 import caseMoney from "@/public/the-proof/case-money.jpg";
 import casePeace from "@/public/the-proof/case-peace.jpg";
-import caseControl from "@/public/the-proof/case-control.jpg";
-import swagProject from "@/public/the-proof/swag-project.png";
+import caseControl from "@/public/the-proof/case-control.webp";
+import swagProject from "@/public/the-proof/swag-project.webp";
+import constructConnectLogo from "@/public/the-proof/customers/logo-constructconnect-wide.webp";
 import michellePhoto from "@/public/the-proof/customers/michelle-workato.jpg";
 import feliciaPhoto from "@/public/the-proof/customers/felicia-kentro.jpg";
 import nataliePhoto from "@/public/testimonials/natalie.png";
@@ -117,7 +118,7 @@ export default function TheProofPage() {
             { image: caseTime, imageAlt: "A teammate scanning a package with a handheld scanner beside a laptop, checking inventory in a warehouse", title: "Save Time", description: "Reduce manual work across vendors, tools, and logistics." },
             { image: caseMoney, imageAlt: "A person reviewing vendor contracts and invoices at a table", title: "Save Money", description: "Lower costs by consolidating vendors, contracts, and invoices into one partner." },
             { image: casePeace, imageAlt: "Two teammates packing and sorting boxes in a warehouse", title: "Peace of Mind", description: "Rely on Stadium to handle sourcing, fulfillment, logistics, and execution." },
-            { image: caseControl, imageAlt: "A manager reviewing a budget dashboard on a laptop while colleagues work behind", title: "Stay in Control", description: "Centralized control. Decentralized execution." },
+            { image: caseControl, imageAlt: "A teammate holding a Stadium box while two colleagues unpack theirs at a table", title: "Stay in Control", description: "Centralized control. Decentralized execution." },
           ]}
         />
 
@@ -151,7 +152,8 @@ export default function TheProofPage() {
           title="2–4 hours saved per project"
           description="ConstructConnect reduced the time spent manually coordinating pricing and vendors for customer swag projects."
           image={swagProject}
-          imageAlt="A ConstructConnect teammate at her desk with a laptop, a water bottle and branded swag"
+          imageAlt="A ConstructConnect teammate sorting branded swag from an open ConstructConnect box at the office"
+          logo={{ image: constructConnectLogo, alt: "ConstructConnect", width: 287 }}
         />
 
         <StatsGrid

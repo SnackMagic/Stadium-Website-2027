@@ -21,6 +21,8 @@ export type SplitFeatureProps = {
   /* inline vector card graphic (app/components/cards/*) — used instead of `image` */
   graphic?: ReactNode;
   reverse?: boolean;
+  /* customer logo under the intro copy (e.g. /the-proof "2–4 hours saved" → ConstructConnect) */
+  logo?: { image: StaticImageData; alt: string; width: number };
   /* dark pill under the intro (e.g. /roles-and-permissions "Explore Wallets") */
   cta?: { label: string; href: string };
 };
@@ -33,6 +35,7 @@ export default function SplitFeature({
   imageAlt = "",
   graphic,
   reverse = false,
+  logo,
   cta,
 }: SplitFeatureProps) {
   return (
@@ -44,6 +47,14 @@ export default function SplitFeature({
       >
         <div className="flex w-full min-w-0 flex-1 flex-col items-start gap-8 [&_a:not([class])]:font-bold [&_a:not([class])]:underline [&_a:not([class])]:underline-offset-2">
           <SectionIntro caption={caption} title={title} description={description} align="left" />
+          {logo && (
+            <Image
+              src={logo.image}
+              alt={logo.alt}
+              data-animation="reveal"
+              style={{ width: `${logo.width / 16}rem`, height: "auto" }}
+            />
+          )}
           {cta && (
             <div data-animation="reveal">
               <PillLink {...cta} />

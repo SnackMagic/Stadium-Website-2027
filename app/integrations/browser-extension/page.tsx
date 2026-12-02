@@ -12,13 +12,16 @@ import ExtensionPopup from "@/app/components/impact/batch3/ExtensionPopup";
 import { LINKS } from "@/app/components/impact/shared";
 import VectorCard from "@/app/components/cards/VectorCard";
 import Points from "@/app/components/cards/integrations-browser-extension/Points";
+import tabSales from "@/public/integrations/browser-extension/tab-sales.webp";
+import tabCustomer from "@/public/integrations/browser-extension/tab-customer.webp";
+import tabPeople from "@/public/integrations/browser-extension/tab-people.webp";
+import tabMarketing from "@/public/integrations/browser-extension/tab-marketing.webp";
 
 
 export const metadata: Metadata = seoMetadata("/integrations/browser-extension");
 
 /* /integrations/browser-extension — Figma n9SjmDjzB1PeZAYJ5w43fr → 3867:4032.
-   Tabs other than "Sales" have no Figma content (placeholder copy); the tab
-   band image is an empty grey placeholder in Figma. */
+   Each "Recognize right in the moment" tab carries its Figma photo (Batch 3 image sync). */
 
 export default function BrowserExtensionPage() {
   return (
@@ -72,11 +75,13 @@ export default function BrowserExtensionPage() {
               name: "Sales",
               tab: "Sales",
               title: "Stand out with prospects",
+              image: tabSales,
+              imageAlt: "A salesperson reviewing prospect details on a laptop at a desk",
               description: "Build relationships from first conversations to opportunities moving forward.",
             },
-            { name: "Customer teams", tab: "Customer teams", title: "Delight customers", description: "Thank customers at key milestones without leaving your CRM." },
-            { name: "People teams", tab: "People teams", title: "Celebrate your people", description: "Recognize great work from the tools your team already uses." },
-            { name: "Marketing & partnerships", tab: "Marketing & partnerships", title: "Strengthen partnerships", description: "Send a thoughtful gift to partners and contacts straight from the page." },
+            { name: "Customer teams", tab: "Customer teams", title: "Delight customers", image: tabCustomer, imageAlt: "A leather notebook being placed into a gift box with a blank note card", description: "Thank customers at key milestones without leaving your CRM." },
+            { name: "People teams", tab: "People teams", title: "Celebrate your people", image: tabPeople, imageAlt: "A branded gift box with a water bottle and folded tees being packed", description: "Recognize great work from the tools your team already uses." },
+            { name: "Marketing & partnerships", tab: "Marketing & partnerships", title: "Strengthen partnerships", image: tabMarketing, imageAlt: "Two partners opening a Snackmagic gift box across a table", description: "Send a thoughtful gift to partners and contacts straight from the page." },
           ]}
         />
 

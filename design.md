@@ -2548,3 +2548,12 @@ Image switched to JPEG (≈170 KB) so WhatsApp/iMessage accept it. Share-preview
 Site-wide decision: CTAs say "Talk to sales". Changed: /catalog hero, pill, product/diet/deco modals (were "Book a call"); Recognition inline link ("book a demo"); `Occasions` default label, /reviews and /old-home closing CTA ("Book a demo"); /swag "Order Swag Yourself" card → "Shop Swagmagic" → swagmagic.com catalog (was /catalog#swag).
 Verified by re-crawling 18 pages: no `#` placeholder links remain. The audit ran against an older staging build, so the placeholder rows were already fixed in code and need a staging redeploy.
 Pricing keeps its in-page `#book-a-demo` form (package prefilled) — decided 2026-11-25: intentional, not a bug.
+
+## /custom-domain-setup-guide (2026-12-02)
+Ported from the live www.bystadium.com page into `app/custom-domain-setup-guide/page.mdx` on the `StaticPage` template (same as terms/privacy/safelist): TOC rail, 4 domain options as `###` anchors (`#option-1`…`#option-4`), summary table, aside with the domain request form CTA. Same title/meta description as the live page. Footer "Custom Domain" (`PageClose.tsx`) now links to `/custom-domain-setup-guide` instead of the absolute www.bystadium.com URL. The four options are collapsible accordions like the live page (`app/components/page/StaticPageAccordion.tsx`: native `<details>`, all closed at load, items open independently, chevron down/up, deep-linkable via `#option-1`…`#option-4`).
+
+## Osano floating cookie icon hidden (2026-12-02)
+`.osano-cm-widget` (the bottom-left cookie button Osano injects) is `display: none` in `globals.css`. The consent banner still shows on first visit and the footer "Cookie Preferences" link still opens the preference centre (`openCookiePreferences` in `ConsentManager.tsx`).
+
+## Accessibility Support (footer) — accessiBe
+`AccessibilitySupportButton.tsx` lazy-loads accessiBe (`acsbapp.com/apps/app/dist/js/app.js`) on first click, with its floating icon hidden (`hideTrigger`) and the footer button as the only trigger (`data-acsb-custom-trigger`). accessiBe only shows its panel on a domain registered in the account.

@@ -1,0 +1,225 @@
+import StaticPage from "@/app/components/page/StaticPage";
+import { Table, TD, TH } from "@/app/components/page/mdx";
+import { AsideStack, CtaCard, RelatedLinks } from "@/app/components/page/StaticPageAside";
+import { Accordion, AccordionItem } from "@/app/components/page/StaticPageAccordion";
+
+export const metadata = {
+  title: "How to Setup Stadium's Gift Shop on Your Custom Domain | Stadium",
+  description:
+    "Learn how to easily set up Stadium's online gift shop on your custom domain. Follow our step-by-step guide to personalize and launch your branded store, enhance customer experience, and start selling with ease.",
+};
+
+<StaticPage
+  eyebrow="Setup guide"
+  title="Setting Up Custom Domain"
+  summary="Host your Stadium shop on your own domain: pick the right option, then follow the steps for it."
+  aside={
+    <AsideStack>
+      <CtaCard
+        title="Ready to start?"
+        body="Fill out the domain request form and our team will take it from there."
+        action={{ label: "Domain request form", href: "https://snackmagic.typeform.com/to/LT3i3Hb2" }}
+      />
+      <RelatedLinks
+        links={[
+          { label: "Pricing & feature packages", href: "/pricing" },
+          { label: "Single Sign-On", href: "/integrations/sso" },
+          { label: "Network Safelist", href: "/safelist" },
+        ]}
+      />
+    </AsideStack>
+  }
+>
+
+## 1\. Background information \{#background}
+
+Custom Domain is part of our Business and Enterprise Feature Packages, available for purchase from your account. Please note that the entire setup process may take up to 7-10 working days, so it’s recommended to prepare well in advance.
+
+Before starting the setup for your custom domain, ensure accessibility to your IT Team, as they will be crucial in making the necessary configurations. Unfortunately, Stadium is unable to support manual editing of DNS settings on your behalf.
+
+More information is below on which custom domain is correct for you.
+
+## 2\. Getting started \{#getting-started}
+
+As a prerequisite, identify the domain or subdomain you would like your shop to be hosted on. Below is a summary of the domain options available:
+
+<Table>
+  <thead>
+    <tr>
+      <TH>Option</TH>
+      <TH>Type</TH>
+      <TH>Example</TH>
+      <TH>IT involvement</TH>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <TD>Option 1</TD>
+      <TD>Subdomain on our domain</TD>
+      <TD>arcade.stadiumshops.com</TD>
+      <TD>Not required</TD>
+    </tr>
+    <tr>
+      <TD>Option 2</TD>
+      <TD>Subdomain on your owned domain</TD>
+      <TD>swag.arcade.com</TD>
+      <TD>Required</TD>
+    </tr>
+    <tr>
+      <TD>Option 3</TD>
+      <TD>Top-level domain (dedicated to your shop)</TD>
+      <TD>www.arcadeswag.com</TD>
+      <TD>Required</TD>
+    </tr>
+    <tr>
+      <TD>Option 4</TD>
+      <TD>Top-level domain (managed by Stadium)</TD>
+      <TD>arcadeswag.com</TD>
+      <TD>Required</TD>
+    </tr>
+  </tbody>
+</Table>
+
+Before proceeding, ensure the following:
+
+- You already have a shop at bystadium.com. Click [here](https://help.bystadium.com/hc/en-us/articles/15780433091223-How-can-I-create-a-Stadium-Shop) to see how to create one.
+- Make sure with your onboarding specialist if it is a part of the plan you have purchased.
+- If opting for Options 2, 3, or 4, have you purchased the domain?
+- Does your IT team have enough access to change DNS configurations for the chosen domain?
+- For Option 4, is no other application or website hosted on the selected URL?
+
+## Detailed summary of domain options \{#domain-options}
+
+<Accordion>
+
+<AccordionItem id="option-1" title="Option 1: Subdomain on our domain">
+
+**Example:** arcade.stadiumshops.com
+
+#### Background
+
+This option allows you to have your shop hosted on a subdomain of our domain, for example, “arcade.stadiumshops.com”. It requires no technical expertise from your end.
+
+#### Process
+
+- **1. Choose your subdomain:** Decide on the subdomain you want for your shop, such as "arcade".
+- **2. Contact us:** Fill out the domain request form [here](https://snackmagic.typeform.com/to/LT3i3Hb2).
+- **3. Wait for confirmation:** We'll confirm your request and set up your shop on the chosen subdomain within 2-3 days. Your shop will be up and running on arcade.stadiumshops.com
+
+#### Advantages
+
+- Quick and hassle-free setup.
+- No technical knowledge is required.
+
+#### Considerations
+
+- Availability of the chosen subdomain.
+- Limited customization compared to dedicated domains.
+
+</AccordionItem>
+
+<AccordionItem id="option-2" title="Option 2: Subdomain on your owned domain">
+
+#### Background
+
+This option allows you to host your shop on a subdomain of your owned domain, providing a seamless experience for your customers.
+
+#### Process
+
+- **1. Identify subdomain:** Choose a desired subdomain for your shop (e.g., swag.arcade.com).
+- **2. Contact Stadium:** Fill out the domain request form [here](https://snackmagic.typeform.com/to/LT3i3Hb2).
+- **3. Create CNAME record:** Log in to your domain registrar's website.
+  - Navigate to the DNS management section.
+  - Create a new CNAME record.
+  - Set the hostname to your desired subdomain (e.g., swag).
+  - Set the value to eshop.bystadium.com.
+  - Save the changes.
+  - **Tip:** You can quickly [verify your CNAME record](https://help.bystadium.com/hc/en-us/articles/33216673530007-How-To-Verify-Your-CNAME-Record) to avoid delays in shop setup.
+- **4. Confirmation:** Wait for setup confirmation, typically within 2-3 days.
+- **5. SSL certificate request:** After creating the CNAME record, inform Stadium to initiate the SSL certificate request for your shop domain.
+- **6. Domain ownership verification:** Once initiated, follow the instructions provided to create the required CNAME records to verify domain ownership within 72 hours of receiving the instructions.
+  - **Tip:** After adding the domain ownership CNAME record, we recommend [verifying it here](https://help.bystadium.com/hc/en-us/articles/33216673530007-How-To-Verify-Your-CNAME-Record) to prevent SSL certificate delays.
+- **7. SSL certificate issuance:** Once domain ownership verification is done, the SSL certificate will be issued and the shop will be up and running on the chosen subdomain, typically within 7-10 days.
+- **8. Note on cookies:** If your organization sets cookies at the root domain level using a shared domain scope, such as .arcade.com, those cookies may also be sent to subdomains, including your Stadium shop. We recommend coordinating with your IT or security team to confirm that no unintended cookies are shared with the Stadium subdomain.
+
+#### Advantages
+
+- Integration with your owned domain for a cohesive brand experience.
+- No extensive technical knowledge required.
+
+#### Considerations
+
+- Requires significant technical expertise for domain management.
+- Limited customization options compared to dedicated domains.
+
+</AccordionItem>
+
+<AccordionItem id="option-3" title="Option 3: Top-level domain (dedicated to your shop)">
+
+#### Background
+
+This option provides a dedicated domain for your shop, allowing for full branding and customization.
+
+#### Process
+
+- **1. Purchase domain:** Purchase the desired domain through a domain registrar (e.g., GoDaddy or Namecheap) if you still need to do so.
+- **2. Contact Stadium:** Fill out the domain request form [here](https://snackmagic.typeform.com/to/LT3i3Hb2).
+- **3. Create CNAME record:** Log in to your domain registrar's website.
+  - Navigate to the DNS management section.
+  - Create a new CNAME record.
+  - Set the hostname to your desired subdomain (e.g., www).
+  - Set the value to eshop.bystadium.com.
+  - Save the changes.
+  - **Tip:** You can quickly [verify your CNAME record](https://help.bystadium.com/hc/en-us/articles/33216673530007-How-To-Verify-Your-CNAME-Record) to avoid delays in shop setup.
+- **4. Confirmation:** Wait for setup confirmation, typically within 2-3 days.
+- **5. SSL certificate request:** After creating the CNAME record, inform Stadium to initiate the SSL certificate request for your shop domain.
+- **6. Domain ownership verification:** Once initiated, follow the instructions provided to create the required CNAME records to verify domain ownership within 72 hours of receiving the instructions.
+  - **Tip:** After adding the domain ownership CNAME record, we recommend [verifying it here](https://help.bystadium.com/hc/en-us/articles/33216673530007-How-To-Verify-Your-CNAME-Record) to prevent SSL certificate delays.
+- **7. SSL certificate issuance:** Once domain ownership verification is done, the SSL certificate will be issued and the shop will be up and running on the chosen subdomain, typically within 7-10 days.
+
+#### Advantages
+
+- Enhanced branding with a dedicated domain.
+- Full control over domain settings and customization options.
+
+#### Considerations
+
+- Requires significant technical expertise for domain management.
+- Limited customization options compared to dedicated domains.
+
+</AccordionItem>
+
+<AccordionItem id="option-4" title="Option 4: Top-level domain (managed by Stadium)">
+
+#### Background
+
+This option provides a dedicated domain managed by Stadium, offering full support and seamless integration with your shop.
+
+#### Process
+
+- **1. Purchase domain:** Purchase the desired domain through a domain registrar in case you don’t own it.
+- **2. Contact Stadium:** Fill out the domain request form [here](https://snackmagic.typeform.com/to/LT3i3Hb2).
+- **3. NameServer records:** Stadium will provide NameServer records to be updated for your domain so that Stadium can manage DNS records for the domain.
+- **4. Update records:** Log in to your domain registrar's website.
+  - Navigate to the NameServer settings.
+  - Replace the existing NameServer records with the ones provided by Stadium.
+  - Save the changes.
+- **5. DNS propagation:** Wait for DNS propagation, typically within 24-48 hours.
+- **6. Stadium setup:** Once DNS propagation is complete, Stadium will handle the rest of the setup, including SSL certificate issuance and any additional configuration needed for your shop's custom domain.
+
+#### Advantages
+
+- Full support from Stadium for domain management and technical setup.
+- Simplified process with Stadium handling domain configuration.
+
+#### Considerations
+
+- Requires significant technical expertise for domain management.
+- Domain should be solely used for the Stadium shop. It cannot be used for another website or application.
+- Additional fees may apply for domain transfer and setup.
+
+</AccordionItem>
+
+</Accordion>
+
+</StaticPage>

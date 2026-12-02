@@ -1276,3 +1276,9 @@ body {
 .gei-arrow-shadow {
   filter: drop-shadow(0 1rem 1.125rem rgba(0, 0, 0, 0.05)) drop-shadow(0 0.1875rem 0.1875rem rgba(0, 0, 0, 0.06));
 }
+
+/* Osano's floating "Cookie Preferences" icon (bottom-left) is hidden on purpose: preferences stay reachable from the
+   footer "Cookie Preferences" link (ConsentManager → Osano.cm.showDrawer). The consent banner/dialog is untouched. */
+.osano-cm-widget {
+  display: none !important;
+}

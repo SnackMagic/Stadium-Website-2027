@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import AccessibilitySupportButton from "./AccessibilitySupportButton";
+
 const LINK_COLUMNS: {
   heading: string;
   links: {
@@ -17,7 +19,7 @@ const LINK_COLUMNS: {
         { label: "Kudos Program", href: "/recognition" },
         { label: "Single Sign-On", href: "/integrations/sso" },
         { label: "Giftable Moments", href: "/gifting" },
-        { label: "Custom Domain", href: "https://www.bystadium.com/custom-domain-setup-guide" },
+        { label: "Custom Domain", href: "/custom-domain-setup-guide" },
       ],
     },
     {
@@ -235,6 +237,10 @@ export default function PageClose() {
               <p className="text-center font-sans text-[0.75rem] uppercase leading-none tracking-[0.015rem] text-grey-400">
                 {"© Powered by Stadium"}
               </p>
+              <span aria-hidden className="hidden font-sans text-[0.75rem] leading-none text-grey-400 md:inline">
+                |
+              </span>
+              <AccessibilitySupportButton />
             </div>
           </div>
         </div>

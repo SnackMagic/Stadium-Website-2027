@@ -2,60 +2,59 @@
 
 import { useRef, useState } from "react";
 
-/* Footer "Accessibility Support" — opens the accessiBe accessibility interface.
+/* Footer "Accessibility Support" — opens the accessiBe accessibility interface, exactly like the live
+   bystadium.com footer: a button carrying accessiBe's custom-trigger attribute (`data-acsb-custom-trigger`)
+   and the stock accessiBe script (`<script id="accessibe" src=".../app.js" async defer>`), with NO inline
+   init — accessiBe configures itself from the account that owns the domain (colours, language, statement
+   link, hidden floating icon), so changes made in the accessiBe dashboard apply here too.
 
-   The accessiBe script (~big) is NOT in the page's initial load: it is fetched the first time someone
-   asks for it, so the widget never costs anyone who doesn't use it (see PERFORMANCE_AUDIT.md). The
-   floating accessiBe icon stays hidden (`hideTrigger`); this footer button is the only entry point, wired
-   with accessiBe's custom-trigger attribute (`data-acsb-custom-trigger`). On the first click the script
-   loads, the widget initialises, and the click is replayed so the interface opens straight away. */
+   The script is not in the initial page load: it is fetched the first time someone asks for it, so it never
+   costs visitors who don't use it (see PERFORMANCE_AUDIT.md). Once it has initialised, the click is replayed so
+   the panel opens on the very first press.
+
+   accessiBe only serves its interface on domains registered in the account. On any other host (localhost,
+   an unregistered staging domain) the script loads but draws nothing — the button then reports it as
+   unavailable instead of silently doing nothing. */
 
 const ACSB_SRC = "https://acsbapp.com/apps/app/dist/js/app.js";
 
-type AcsbWindow = Window & { acsbJS?: { init: (config: Record<string, unknown>) => void } };
+type AcsbWindow = Window & { acsbJS?: { initialized?: boolean } };
 
 let acsbReady: Promise<void> | null = null;
 
 function loadAcsb(): Promise<void> {
   if (acsbReady) return acsbReady;
   acsbReady = new Promise<void>((resolve, reject) => {
+    const fail = () => {
+      acsbReady = null; // let the next click try again
+      reject(new Error("accessiBe is not available on this domain"));
+    };
+    // wait (max ~6s) for accessiBe to initialise and draw its widget
+    const poll = () => {
+      let tries = 0;
+      const timer = window.setInterval(() => {
+        tries += 1;
+        const ready =
+          (window as AcsbWindow).acsbJS?.initialized && document.querySelector(".acsb-trigger, .acsb-widget");
+        if (ready) {
+          window.clearInterval(timer);
+          resolve();
+        } else if (tries > 60) {
+          window.clearInterval(timer);
+          fail();
+        }
+      }, 100);
+    };
+    // a retry after a failed attempt reuses the script that is already in the page
+    if (document.getElementById("accessibe")) return poll();
     const script = document.createElement("script");
+    script.id = "accessibe";
     script.src = ACSB_SRC;
     script.async = true;
-    script.onload = () => {
-      (window as AcsbWindow).acsbJS?.init({
-        statementLink: "",
-        footerHtml: "",
-        hideMobile: false,
-        hideTrigger: true, // our footer button is the trigger
-        disableBgProcess: false,
-        language: "en",
-        position: "right",
-        leadColor: "#0B7AFC",
-        triggerColor: "#0B7AFC",
-        triggerRadius: "50%",
-        triggerPositionX: "right",
-        triggerPositionY: "bottom",
-        triggerIcon: "people",
-        triggerSize: "medium",
-        triggerOffsetX: 20,
-        triggerOffsetY: 20,
-        mobile: {
-          triggerSize: "small",
-          triggerPositionX: "right",
-          triggerPositionY: "bottom",
-          triggerOffsetX: 10,
-          triggerOffsetY: 10,
-          triggerRadius: "50%",
-        },
-      });
-      resolve();
-    };
-    script.onerror = () => {
-      acsbReady = null; // let the next click try again
-      reject(new Error("accessiBe failed to load"));
-    };
-    document.body.appendChild(script);
+    script.defer = true;
+    script.onerror = fail;
+    script.onload = poll;
+    document.head.appendChild(script);
   });
   return acsbReady;
 }

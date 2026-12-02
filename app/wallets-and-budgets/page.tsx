@@ -77,9 +77,9 @@ export default function WalletsAndBudgetsPage() {
             narrow
             items={[
               { image: visBalances, imageAlt: "Company Wallet showing available, allocated, and spent funds", title: "Track Balances", description: "See how much is available, allocated, and spent." },
-              { image: visTransactions, imageAlt: "A list of orders and funds added with invoices", title: "Review Transactions", description: "See how funds have been used and download invoices anytime." },
-              { image: visFunding, imageAlt: "Choosing a payment method to add funds", title: "Funding Options", description: "Add funds through supported payment methods." },
-              { image: visBonus, imageAlt: "A 5% bonus on a $10,000 ACH deposit", title: "Make your budget go further", description: "Get 5% in bonus funds when you add $10,000+ via ACH." },
+              { image: visTransactions, imageAlt: "A teammate checking invoices next to an open shipment", title: "Review Transactions", description: "See how funds have been used and download invoices anytime." },
+              { image: visFunding, imageAlt: "Paying with a company card and signing an invoice", title: "Funding Options", description: "Add funds through supported payment methods." },
+              { image: visBonus, imageAlt: "Wrapped gift boxes being packed on a table", title: "Make your budget go further", description: "Get 5% in bonus funds when you add $10,000+ via ACH." },
             ]}
           />
         </ImpactClosing>
@@ -93,9 +93,9 @@ export default function WalletsAndBudgetsPage() {
         gridColumns={3}
         cta={{ label: "Explore Workspaces", href: PLATFORM_ROUTES.workspaces }}
         items={[
-          { image: budgetCentral, imageAlt: "Workspace Wallet with an available balance and owner", title: "Centralized Budgets", description: "Keep company funds in one place, with clear ownership and visibility over available balances." },
-          { image: budgetShared, imageAlt: "A shared Wallet with the people and teams who can spend", title: "Flexible Team Access", description: "Give specific people or teams access to designated budgets, with control over who can spend." },
-          { image: budgetPoints, imageAlt: "A personal Wallet with Stadium Points and shop points", title: "Points Without Admin", description: "Give employees points they can redeem across Stadium Shops, while balances stay organized automatically." },
+          { image: budgetCentral, imageAlt: "A finance lead reviewing budget documents at a desk", title: "Centralized Budgets", description: "Keep company funds in one place, with clear ownership and visibility over available balances." },
+          { image: budgetShared, imageAlt: "Two colleagues sharing a tablet to review team access", title: "Flexible Team Access", description: "Give specific people or teams access to designated budgets, with control over who can spend." },
+          { image: budgetPoints, imageAlt: "An employee unpacking a points reward at a table", title: "Points Without Admin", description: "Give employees points they can redeem across Stadium Shops, while balances stay organized automatically." },
         ]}
       />
 

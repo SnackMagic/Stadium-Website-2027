@@ -106,7 +106,7 @@ export default function RolesAndPermissionsPage() {
         description="The right people get Wallet access. Company spend stays visible."
         cta={{ label: "Explore Wallets", href: PLATFORM_ROUTES.wallets }}
         image={walletAccess}
-        imageAlt="Marketing Wallet showing who has access and company spend"
+        imageAlt="Two people exchanging a company card over a coffee table"
       />
 
       <ImageShowcase

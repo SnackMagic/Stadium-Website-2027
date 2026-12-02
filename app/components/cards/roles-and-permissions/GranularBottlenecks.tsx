@@ -2,6 +2,6 @@
 // The graphic is public/cards/roles-and-permissions/GranularBottlenecks.svg; its photos are separate files in /public/cards.
 import CardObject from "@/app/components/cards/CardObject";
 
-export default function GranularBottlenecks({ alt = "A team member placing an order on a laptop, with no approval needed." }: { alt?: string }) {
+export default function GranularBottlenecks({ alt = "A team member folding and checking merchandise at a desk, acting within their own access." }: { alt?: string }) {
   return <CardObject src="/cards/roles-and-permissions/GranularBottlenecks.svg" alt={alt} width={390} height={250} />;
 }

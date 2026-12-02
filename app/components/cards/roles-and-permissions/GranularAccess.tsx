@@ -2,6 +2,6 @@
 // The graphic is public/cards/roles-and-permissions/GranularAccess.svg; its photos are separate files in /public/cards.
 import CardObject from "@/app/components/cards/CardObject";
 
-export default function GranularAccess({ alt = "A person at a desk using the Roles & Permissions screen, with each team member's access toggles on the monitor." }: { alt?: string }) {
+export default function GranularAccess({ alt = "A hand holding a key card to an office door reader." }: { alt?: string }) {
   return <CardObject src="/cards/roles-and-permissions/GranularAccess.svg" alt={alt} width={390} height={250} />;
 }

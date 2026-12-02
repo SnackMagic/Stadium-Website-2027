@@ -11,6 +11,8 @@ export type SectionIntroProps = {
   align?: "center" | "left";
   /* overrides the 44px desktop title (e.g. 36px in sticky left columns) */
   titleClassName?: string;
+  /* "dark" = white text for sections sitting on the dark end of a gradient */
+  tone?: "light" | "dark";
 };
 
 export default function SectionIntro({
@@ -19,8 +21,10 @@ export default function SectionIntro({
   description,
   align = "center",
   titleClassName = "md:text-[2.25rem] lg:text-heading-xl",
+  tone = "light",
 }: SectionIntroProps) {
   const center = align === "center";
+  const dark = tone === "dark";
   return (
     <div
       className={`flex w-full flex-col gap-5 ${
@@ -31,14 +35,14 @@ export default function SectionIntro({
         {caption && (
           <p
             data-animation="reveal"
-            className="font-sans text-eyebrow-sm uppercase leading-[1.4] tracking-[0.1rem] text-pricing-ink"
+            className={`font-sans text-eyebrow-sm uppercase leading-[1.4] tracking-[0.1rem] ${dark ? "text-white" : "text-pricing-ink"}`}
           >
             {caption}
           </p>
         )}
         <h2
           data-animation="reveal"
-          className={`text-balance font-display text-[1.75rem] font-bold leading-[1.08] tracking-[-0.03125rem] text-pricing-ink ${titleClassName}`}
+          className={`text-balance font-display text-[1.75rem] font-bold leading-[1.08] tracking-[-0.03125rem] ${dark ? "text-white" : "text-pricing-ink"} ${titleClassName}`}
         >
           {title}
         </h2>
@@ -46,7 +50,7 @@ export default function SectionIntro({
       {description && (
         <p
           data-animation="reveal"
-          className="font-sans text-body-md leading-[1.48] text-swag-grey md:text-body-lg md:leading-[1.48]"
+          className={`font-sans text-body-md leading-[1.48] md:text-body-lg md:leading-[1.48] ${dark ? "text-white/80" : "text-swag-grey"}`}
         >
           {description}
         </p>

@@ -68,17 +68,23 @@ export default function IntegrationDetail({
         />
       }
       closing={
-        <ImpactClosing cta={{ caption: "Get started", ...cta }}>
+        <ImpactClosing
+          cta={{ caption: "Get started", ...cta }}
+          dark={
+            moreWays && (
+              <LogoBridge
+                tone="dark"
+                caption="More ways to connect"
+                title={moreWays.title}
+                description={moreWays.description}
+                logos={HR_TOOLS}
+                logoOpacity={0.75}
+                cta={{ label: "Explore integrations", href: PLATFORM_ROUTES.integrations }}
+              />
+            )
+          }
+        >
           {closingSections}
-          {moreWays && (
-            <LogoBridge
-              caption="More ways to connect"
-              title={moreWays.title}
-              description={moreWays.description}
-              logos={HR_TOOLS}
-              cta={{ label: "Explore integrations", href: PLATFORM_ROUTES.integrations }}
-            />
-          )}
         </ImpactClosing>
       }
     >

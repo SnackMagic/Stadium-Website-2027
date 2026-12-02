@@ -2570,3 +2570,8 @@ Figma "Batch 3 image changes" (7565:8638) vs the live pages, heroes untouched. O
 - /wallets-and-budgets: budget-* and visibility-* photos. /integrations: "Do more" cards are photos (WorkSlack/WorkExtension SVG cards removed).
 - /integrations/hris: automated-programs + data-sync photos (SVG cards removed). Tabs: browser-extension (4), api (6), zapier (4), webhooks (4) now show their Figma photo. /csr: 3 split photos, 4 collection photos, statement photo.
 - /integrations/sso and /integrations/security already matched Figma: no change.
+
+## /integrations/webhooks step cards + closing gradient (2026-12-02)
+
+- **Step 2 / 3 visuals** (Figma 7565:22419 "Configure Your Gift", 7565:22654 "Connect Your Webhook", 265×332): rebuilt as `public/cards/integrations-webhooks/StepConfigure.svg` and `StepConnect.svg`. Figma's own SVG export outlines text at ~80 KB, so the cards are generated from the node's measured geometry with Overpass / Roboto Mono outlined via opentype.js (same look, 52–69 KB). The photo in step 2 is a 176 px JPEG embedded as a data URI, so both render through plain `VectorCard` (no `<object>` wrapper).
+- **Closing gradient** (`ImpactClosing` new `dark` slot, used by `IntegrationDetail` when `moreWays` is set): the content sections sit on plain white; the existing `--gradient-impact-closing` ramp (white → #111111) starts right below them over a 30rem band, then stays #111111. The "More ways to connect" strip (`LogoBridge tone="dark"`) starts 14 / 15 / 18rem (mobile / md / lg) into the ramp, so it lands on near-black instead of mid-grey. Dark tone = white `SectionIntro` text, logos as white silhouettes (`brightness-0 invert`, 0.75 opacity) and a white `PillLink tone="light"`.

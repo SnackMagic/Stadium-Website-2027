@@ -51,8 +51,18 @@ export default function WebhooksPage() {
                 content: <VectorCard src="/cards/integrations-webhooks/StepCreate.svg" alt="New automation dialog with Webhook selected as the automation type" width={265} height={332} />,
                 desktopVisualWidth: 265,
               },
-              { title: "Configure Your Gift" },
-              { title: "Connect Your Webhook" },
+              {
+                title: "Configure Your Gift",
+                description: "Choose the gift, wallet and message to send.",
+                content: <VectorCard src="/cards/integrations-webhooks/StepConfigure.svg" alt="Gift details with the Welcome kit selected, wallet, message and recipient settings, and the Send automatically toggle on" width={265} height={332} />,
+                desktopVisualWidth: 265,
+              },
+              {
+                title: "Connect Your Webhook",
+                description: "Paste the URL into your system and send a test event.",
+                content: <VectorCard src="/cards/integrations-webhooks/StepConnect.svg" alt="Webhook URL and masked API key copy fields with a Test event received confirmation" width={265} height={332} />,
+                desktopVisualWidth: 265,
+              },
             ]}
           />
         }

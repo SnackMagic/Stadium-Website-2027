@@ -24,6 +24,9 @@ export type LogoBridgeProps = {
   rightLogos?: LogoBridgeLogo[];
   /* Figma dims mid-grey tool logos to 33%; pre-tinted light-grey sets use 1 */
   logoOpacity?: number;
+  /* "dark": the strip sits on the dark end of the closing gradient — white text, logos
+     rendered as white silhouettes, white pill */
+  tone?: "light" | "dark";
   /* dark pill under the strip (e.g. /integrations/api "Explore integrations") */
   cta?: { label: string; href: string };
   /* extra content between the strip and the CTA (e.g. /roles-and-permissions
@@ -35,10 +38,12 @@ function Track({
   logos,
   reverse,
   opacity,
+  dark,
 }: {
   logos: LogoBridgeLogo[];
   reverse?: boolean;
   opacity: number;
+  dark?: boolean;
 }) {
   return (
     <div
@@ -68,7 +73,7 @@ function Track({
                   width={l.width}
                   height={l.height}
                   style={{ height: `${l.height / 16}rem` }}
-                  className="w-auto max-w-none select-none"
+                  className={`w-auto max-w-none select-none ${dark ? "brightness-0 invert" : ""}`}
                 />
               </li>
             ))}
@@ -86,16 +91,17 @@ export default function LogoBridge({
   logos,
   rightLogos,
   logoOpacity = 0.33,
+  tone = "light",
   cta,
   children,
 }: LogoBridgeProps) {
   return (
     <section className="px-section-x-sm md:px-section-x-md lg:px-section-x-lg">
       <div className="mx-auto flex w-full max-w-content flex-col items-center gap-10">
-        <SectionIntro caption={caption} title={title} description={description} />
+        <SectionIntro caption={caption} title={title} description={description} tone={tone} />
 
         <div data-animation="reveal" className="relative flex w-full items-center gap-2.5">
-          <Track logos={logos} opacity={logoOpacity} />
+          <Track logos={logos} opacity={logoOpacity} dark={tone === "dark"} />
 
           <div className="relative shrink-0">
             <Image
@@ -119,14 +125,14 @@ export default function LogoBridge({
             </div>
           </div>
 
-          <Track logos={rightLogos ?? logos} reverse opacity={logoOpacity} />
+          <Track logos={rightLogos ?? logos} reverse opacity={logoOpacity} dark={tone === "dark"} />
         </div>
 
         {children}
 
         {cta && (
           <div data-animation="reveal">
-            <PillLink {...cta} />
+            <PillLink {...cta} tone={tone === "dark" ? "light" : "dark"} />
           </div>
         )}
       </div>

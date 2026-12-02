@@ -9,18 +9,21 @@ import SplitFeature from "@/app/components/common/SplitFeature";
 import CsrImpact from "@/app/components/impact/batch3/CsrImpact";
 import { LINKS } from "@/app/components/impact/shared";
 
-import catalogFilters from "@/public/csr/catalog-filters.png";
-import giveBack from "@/public/csr/give-back.png";
-import madeToOrder from "@/public/csr/made-to-order.png";
-import statement from "@/public/csr/statement.png";
+import catalogFilters from "@/public/csr/catalog-filters.webp";
+import giveBack from "@/public/csr/give-back.webp";
+import madeToOrder from "@/public/csr/made-to-order.webp";
+import statement from "@/public/csr/statement.webp";
+import collectionGifting from "@/public/csr/collection-gifting.webp";
+import collectionRecognition from "@/public/csr/collection-recognition.webp";
+import collectionSnacks from "@/public/csr/collection-snacks.webp";
+import collectionSwag from "@/public/csr/collection-swag.webp";
 
 export const metadata: Metadata = {
   title: "Sustainability & Impact — Better choices, built into every send | Stadium",
   description: "Cut waste, simplify sourcing, fulfill locally, and support social impact.",
 };
 
-/* /csr — Figma n9SjmDjzB1PeZAYJ5w43fr → 3876:14003. Collection cards have no
-   imagery in Figma (grey placeholders). */
+/* /csr — Figma n9SjmDjzB1PeZAYJ5w43fr → 3876:14003 (photos synced in the Batch 3 image pass). */
 
 export default function CsrPage() {
   return (
@@ -44,10 +47,10 @@ export default function CsrPage() {
             title="Make sustainable shopping easier"
             description="Choose from curated shops and snack boxes built around sustainability and social impact."
             items={[
-              { title: "Recognition", description: "Kudos, points, and rewards." },
-              { title: "Swag", description: "Branded shops, kits, and global fulfillment." },
-              { title: "Snacks", description: "Curated snack boxes with dietary needs built in." },
-              { title: "Gifting", description: "Employee choice, personalized sends, and global delivery." },
+              { title: "Recognition", description: "Kudos, points, and rewards.", image: collectionRecognition, alt: "A gift box with a mug, a woven throw and jam" },
+              { title: "Swag", description: "Branded shops, kits, and global fulfillment.", image: collectionSwag, alt: "A water bottle, tote bag and notebook with a matching brand mark" },
+              { title: "Snacks", description: "Curated snack boxes with dietary needs built in.", image: collectionSnacks, alt: "An open Snackmagic box of snacks and drinks" },
+              { title: "Gifting", description: "Employee choice, personalized sends, and global delivery.", image: collectionGifting, alt: "A folded sweatshirt, cap and tote bag" },
             ]}
           />
           <CalloutCard
@@ -56,7 +59,7 @@ export default function CsrPage() {
             description="Read Stadium’s statement on modern slavery and responsible business practices."
             cta={{ label: "Download statement", href: "mailto:hi@bystadium.com?subject=Modern%20Slavery%20Statement" }}
             image={statement}
-            imageAlt="Modern Slavery Statement 2026 document with a PDF download chip"
+            imageAlt="A hand holding a printed Modern Slavery Statement on a desk"
           />
         </>
       }
@@ -71,7 +74,7 @@ export default function CsrPage() {
         title="Produce swag only after it’s chosen"
         description="Reduce excess inventory by producing items after recipients make their selection."
         image={madeToOrder}
-        imageAlt="Made to order: an apparel pack chosen today, in production now, shipping Nov 6, with 0 excess inventory"
+        imageAlt="A screen printer pressing a design onto a shirt in a workshop"
       />
 
       <SplitFeature
@@ -80,7 +83,7 @@ export default function CsrPage() {
         title="Source products that reflect your company’s values"
         description="Explore sustainable products alongside small, emerging, women-owned, and other diverse brands."
         image={catalogFilters}
-        imageAlt="Catalog filters for sustainable, women-owned, small business, and diverse-owned products with matching results"
+        imageAlt="Two people reviewing sustainable tote bags in a small maker studio"
       />
 
       <ImageShowcase
@@ -102,7 +105,7 @@ export default function CsrPage() {
         }
         cta={{ label: "Nominate an organization", href: LINKS.sales }}
         image={giveBack}
-        imageAlt="Snack & Give Back impact: 1,240 snacks donated this year to a community food bank and a youth center"
+        imageAlt="Volunteers sorting donated snacks in a community pantry"
       />
     </IntegrationDetail>
   );

@@ -14,9 +14,9 @@ import WorkspaceTree from "@/app/components/impact/batch3/WorkspaceTree";
 import ImpactPageShell from "@/app/components/impact/ImpactPageShell";
 import { LINKS } from "@/app/components/impact/shared";
 
-import fragmentation from "@/public/workspaces-page/fragmentation.png";
-import together from "@/public/workspaces-page/together.png";
-import visibility from "@/public/workspaces-page/visibility.png";
+import fragmentation from "@/public/workspaces-page/fragmentation.webp";
+import together from "@/public/workspaces-page/together.webp";
+import visibility from "@/public/workspaces-page/visibility.webp";
 
 export const metadata: Metadata = seoMetadata("/workspaces");
 

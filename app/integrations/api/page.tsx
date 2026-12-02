@@ -10,6 +10,12 @@ import PillTabs from "@/app/components/common/PillTabs";
 import ApiOverCode from "@/app/components/impact/batch3/ApiOverCode";
 import { LINKS } from "@/app/components/impact/shared";
 import VectorCard from "@/app/components/cards/VectorCard";
+import tabEmbedded from "@/public/integrations/api/tab-embedded.webp";
+import tabAdvocacy from "@/public/integrations/api/tab-advocacy.webp";
+import tabGamification from "@/public/integrations/api/tab-gamification.webp";
+import tabSwag from "@/public/integrations/api/tab-swag.webp";
+import tabRecognition from "@/public/integrations/api/tab-recognition.webp";
+import tabWorkflows from "@/public/integrations/api/tab-workflows.webp";
 import ContactUs from "@/app/components/cards/integrations-api/ContactUs";
 
 
@@ -84,14 +90,14 @@ export default function ApiPage() {
             {
               name: "Embedded gifting",
               tab: "Embedded gifting",
-              title: "Make gifting part of your product",
+              title: "Make gifting part of your product", image: tabEmbedded, imageAlt: "A person browsing a gifting catalog inside a product on a laptop",
               description: "Let users send or receive gifts and rewards without switching platforms.",
             },
-            { name: "Customer advocacy", tab: "Customer advocacy", title: "Reward your advocates", description: "Thank customers for referrals, reviews, and feedback automatically." },
-            { name: "Gamification", tab: "Gamification", title: "Make progress rewarding", description: "Unlock rewards as users hit milestones inside your product." },
-            { name: "Swag programs", tab: "Swag programs", title: "Power swag programs", description: "Order and ship branded swag from your own tools." },
-            { name: "Employee recognition", tab: "Employee recognition", title: "Recognize your people", description: "Connect recognition in your internal tools to real rewards." },
-            { name: "Custom workflows", tab: "Custom workflows", title: "Build it your way", description: "Combine catalog, ordering, and fulfillment into any workflow you need." },
+            { name: "Customer advocacy", tab: "Customer advocacy", title: "Reward your advocates", image: tabAdvocacy, imageAlt: "A thank-you note and a wrapped gift on a desk", description: "Thank customers for referrals, reviews, and feedback automatically." },
+            { name: "Gamification", tab: "Gamification", title: "Make progress rewarding", image: tabGamification, imageAlt: "Friends playing a board game around a table", description: "Unlock rewards as users hit milestones inside your product." },
+            { name: "Swag programs", tab: "Swag programs", title: "Power swag programs", image: tabSwag, imageAlt: "Two colleagues trying on branded apparel and a cap", description: "Order and ship branded swag from your own tools." },
+            { name: "Employee recognition", tab: "Employee recognition", title: "Recognize your people", image: tabRecognition, imageAlt: "A colleague opening a recognition gift box at a desk", description: "Connect recognition in your internal tools to real rewards." },
+            { name: "Custom workflows", tab: "Custom workflows", title: "Build it your way", image: tabWorkflows, imageAlt: "Branded swag laid out on a table while a kit is packed", description: "Combine catalog, ordering, and fulfillment into any workflow you need." },
           ]}
         />
 

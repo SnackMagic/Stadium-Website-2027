@@ -10,6 +10,10 @@ import StepCards from "@/app/components/common/StepCards";
 import WebhookSequence from "@/app/components/impact/batch3/WebhookSequence";
 import { LINKS } from "@/app/components/impact/shared";
 import VectorCard from "@/app/components/cards/VectorCard";
+import tabSales from "@/public/integrations/webhooks/tab-sales.webp";
+import tabPeople from "@/public/integrations/webhooks/tab-people.webp";
+import tabMarketing from "@/public/integrations/webhooks/tab-marketing.webp";
+import tabEvents from "@/public/integrations/webhooks/tab-events.webp";
 
 
 export const metadata: Metadata = seoMetadata("/integrations/webhooks");
@@ -81,12 +85,12 @@ export default function WebhooksPage() {
             {
               name: "Sales & customer teams",
               tab: "Sales & customer teams",
-              title: "Strengthen Customer Relationships",
+              title: "Strengthen Customer Relationships", image: tabSales, imageAlt: "Two people signing paperwork across a desk after a closed deal",
               description: "Follow up on closed deals and customer milestones.",
             },
-            { name: "People teams", tab: "People teams", title: "Welcome and celebrate employees", description: "Send gifts when a candidate is hired or an anniversary arrives." },
-            { name: "Marketing", tab: "Marketing", title: "Reward campaign engagement", description: "Trigger a send when a lead takes a key action." },
-            { name: "Events & communities", tab: "Events & communities", title: "Thank your community", description: "Send a reward when someone attends, contributes, or joins." },
+            { name: "People teams", tab: "People teams", title: "Welcome and celebrate employees", image: tabPeople, imageAlt: "Two colleagues talking warmly while holding paperwork", description: "Send gifts when a candidate is hired or an anniversary arrives." },
+            { name: "Marketing", tab: "Marketing", title: "Reward campaign engagement", image: tabMarketing, imageAlt: "A marketer with headphones unpacking a gift box on a sofa", description: "Trigger a send when a lead takes a key action." },
+            { name: "Events & communities", tab: "Events & communities", title: "Thank your community", image: tabEvents, imageAlt: "Community members chatting around a table at an event", description: "Send a reward when someone attends, contributes, or joins." },
           ]}
         />
       </IntegrationDetail>
